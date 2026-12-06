@@ -1,0 +1,328 @@
+/* ===== Feuille de style commune aux 3 pages de catégories ===== */
+/* Couleur par page : rouge (disparition), orange (transformation), vert (émergence) */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #eef2f7;
+    color: #1c2333;
+    line-height: 1.6;
+}
+
+/* ----- Bannière ----- */
+header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 25px;
+    padding: 40px 8%;
+    color: white;
+}
+
+/* Sélecteurs descendants : couleur de la bannière selon la page */
+.disparition header {
+    background: linear-gradient(135deg, #7a1f2b, #d64545);
+}
+
+.transformation header {
+    background: linear-gradient(135deg, #8a3c06, #e8892b);
+}
+
+.emergence header {
+    background: linear-gradient(135deg, #145c38, #22a35a);
+}
+
+/* Logo qui tourne au survol */
+header img {
+    width: 85px;
+    padding: 10px;
+    background-color: white;
+    border-radius: 50%;
+    transition: transform 0.6s;
+}
+
+header img:hover {
+    transform: rotate(360deg);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 40px;
+    text-shadow: 2px 2px 6px #333333;
+    animation: fondu 1.5s ease-out;
+}
+
+/* Titre en fondu */
+@keyframes fondu {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ----- Menu ----- */
+nav {
+    background-color: white;
+    box-shadow: 0 2px 8px #c9d2e3;
+}
+
+nav > ul {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 10px;
+    list-style: none;
+}
+
+nav a {
+    display: block;
+    padding: 10px 18px;
+    color: #1c2333;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 25px;
+    transition: background-color 0.3s;
+}
+
+.disparition nav a:hover {
+    background-color: #d64545;
+    color: white;
+}
+
+.transformation nav a:hover {
+    background-color: #e8892b;
+    color: white;
+}
+
+.emergence nav a:hover {
+    background-color: #22a35a;
+    color: white;
+}
+
+/* ----- main (3 parts) + aside (1 part) en flexbox ----- */
+.contenu {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 25px;
+    max-width: 1150px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+main {
+    flex: 3;
+}
+
+aside {
+    flex: 1;
+    padding: 20px;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px #d3dbe8;
+}
+
+aside iframe {
+    width: 100%;
+    height: 200px;
+    border: none;
+    border-radius: 10px;
+}
+
+/* Sections blanches arrondies */
+section {
+    margin-bottom: 30px;
+    padding: 30px;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px #d3dbe8;
+}
+
+h2 {
+    margin-top: 0;
+    padding-bottom: 8px;
+}
+
+.disparition h2 {
+    color: #7a1f2b;
+    border-bottom: 3px solid #d64545;
+}
+
+.transformation h2 {
+    color: #8a3c06;
+    border-bottom: 3px solid #e8892b;
+}
+
+.emergence h2 {
+    color: #145c38;
+    border-bottom: 3px solid #22a35a;
+}
+
+/* ----- Articles de la présentation ----- */
+article {
+    margin-bottom: 20px;
+    padding: 20px;
+    background-color: #f7f9fc;
+    border-radius: 12px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* La carte se soulève au survol */
+article:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px #d3dbe8;
+}
+
+/* Première lettre des paragraphes en grand */
+article p::first-letter {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+figure {
+    margin: 0 0 15px 0;
+    overflow: hidden;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* Image qui zoome au survol */
+figure img {
+    width: 100%;
+    display: block;
+    transition: transform 0.5s;
+}
+
+figure img:hover {
+    transform: scale(1.08);
+}
+
+figcaption {
+    padding-top: 8px;
+    font-size: 14px;
+    font-style: italic;
+    color: #6b7489;
+}
+
+/* ----- Liste des métiers (dl) ----- */
+dt {
+    margin-top: 15px;
+    padding: 10px 15px;
+    font-weight: bold;
+    background-color: #f7f9fc;
+    border-radius: 10px 10px 0 0;
+}
+
+/* Petite flèche avant chaque métier */
+dt::before {
+    content: "▸ ";
+}
+
+dd {
+    margin: 0;
+    padding: 5px 15px 12px 15px;
+    color: #4a5368;
+    background-color: #f7f9fc;
+    border-radius: 0 0 10px 10px;
+}
+
+.disparition dt {
+    color: #7a1f2b;
+    border-left: none;
+}
+
+.disparition dd {
+    border-left: none;
+}
+
+.transformation dt {
+    color: #8a3c06;
+    border-left: none;
+}
+
+.transformation dd {
+    border-left: none;
+}
+
+.emergence dt {
+    color: #145c38;
+    border-left: none;
+}
+
+.emergence dd {
+    border-left: none;
+}
+
+/* ----- Compétences (ol) ----- */
+ol {
+    padding-left: 25px;
+}
+
+ol li {
+    margin-bottom: 10px;
+    padding: 8px 12px;
+    font-weight: bold;
+    border-bottom: 1px solid #e1e6ef;
+}
+
+/* ----- Pied de page ----- */
+footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 20px;
+    background-color: #141a29;
+    color: white;
+}
+
+footer ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    padding: 0;
+    list-style: none;
+}
+
+/* Liens externes (commencent par https) */
+footer a[href^="https"] {
+    display: inline-block;
+    padding: 6px 14px;
+    color: #c9d0de;
+    text-decoration: none;
+    border: 1px solid #6b7489;
+    border-radius: 20px;
+}
+
+footer a:hover {
+    background-color: white;
+    color: #141a29;
+}
+
+/* ----- Petits écrans (moins de 800px) : tout en colonne ----- */
+@media (max-width: 800px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+    nav > ul {
+        flex-direction: column;
+    }
+    .contenu {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    header h1 {
+        font-size: 28px;
+    }
+}

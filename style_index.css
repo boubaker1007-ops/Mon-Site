@@ -1,0 +1,247 @@
+/* ===== Feuille de style de la page principale (index.html) ===== */
+
+/* Sélecteur universel : la largeur inclut padding et bordure */
+* {
+    box-sizing: border-box;
+}
+
+/* Corps de la page : fond clair et police */
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #eef2f7;
+    color: #1c2333;
+    line-height: 1.6;
+}
+
+/* ----- Bannière (header) en flexbox ----- */
+header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 25px;
+    padding: 40px 8%;
+    background: linear-gradient(135deg, #1b2f5b, #3b6fd8);
+    color: white;
+}
+
+/* Logo : il tourne au survol grâce à transition + transform */
+header img {
+    width: 85px;
+    padding: 10px;
+    background-color: white;
+    border-radius: 50%;
+    transition: transform 0.6s;
+}
+
+header img:hover {
+    transform: rotate(360deg);
+}
+
+/* Titre principal : apparition en fondu */
+header h1 {
+    margin: 0;
+    font-size: 40px;
+    text-shadow: 2px 2px 6px #0d1a36;
+    animation: fondu 1.5s ease-out;
+}
+
+header p {
+    margin: 8px 0 0 0;
+    font-size: 18px;
+}
+
+/* Animation : le titre passe de transparent à visible */
+@keyframes fondu {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ----- Menu de navigation ----- */
+nav {
+    background-color: white;
+    box-shadow: 0 2px 8px #c9d2e3;
+}
+
+/* Sélecteur enfant : la liste directement dans nav */
+nav > ul {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 10px;
+    list-style: none;
+}
+
+nav a {
+    display: block;
+    padding: 10px 18px;
+    color: #1b2f5b;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 25px;
+    transition: background-color 0.3s;
+}
+
+nav a:hover {
+    background-color: #3b6fd8;
+    color: white;
+}
+
+/* ----- Contenu principal ----- */
+main {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* Sections blanches arrondies avec ombre */
+section {
+    margin-bottom: 30px;
+    padding: 30px;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px #b6cef4;
+}
+
+h2 {
+    margin-top: 0;
+    color: #1b2f5b;
+    padding-bottom: 8px;
+    border-bottom: 3px solid #3b6fd8;
+}
+
+/* Sélecteur id + pseudo-élément : grande première lettre */
+#presentation p::first-letter {
+    font-size: 30px;
+    font-weight: bold;
+    color: #3b6fd8;
+}
+
+/* Les deux articles côte à côte en flexbox */
+.cartes {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+}
+
+.cartes article {
+    flex: 1;
+    padding: 20px;
+    background-color: #bcd0f0;
+    border: 1px solid #dde3ee;
+    border-radius: 12px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* La carte se soulève au survol */
+.cartes article:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 20px #c3cfe6;
+}
+
+.cartes h3 {
+    margin-top: 0;
+    color: #1b2f5b;
+}
+
+/* ----- Tableau des catégories ----- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+caption {
+    margin-bottom: 10px;
+    font-style: italic;
+    color: #6b7489;
+}
+
+th {
+    padding: 12px;
+    text-align: left;
+    background-color: #b6cef4;
+    color: white;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #e1e6ef;
+}
+
+/* Une ligne sur deux en gris clair */
+tbody tr:nth-child(even) {
+    background-color: #f5f8fd;
+}
+
+tbody tr:hover {
+    background-color: #e3ebfb;
+}
+
+td a {
+    color: #3b6fd8;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+td a:hover {
+    text-decoration: underline;
+}
+
+/* ----- Pied de page ----- */
+footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 20px;
+    background-color: #141a29;
+    color: white;
+}
+
+footer ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    padding: 0;
+    list-style: none;
+}
+
+/* Sélecteur d'attribut : liens qui commencent par https */
+footer a[href^="https"] {
+    display: inline-block;
+    padding: 6px 14px;
+    color: #c9d0de;
+    text-decoration: none;
+    border: 1px solid #3b6fd8;
+    border-radius: 20px;
+}
+
+footer a:hover {
+    background-color: #3b6fd8;
+    color: white;
+}
+
+/* ----- Petits écrans (moins de 700px) : tout en colonne ----- */
+@media (max-width: 700px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+    nav > ul {
+        flex-direction: column;
+    }
+    .cartes {
+        flex-direction: column;
+    }
+    header h1 {
+        font-size: 28px;
+    }
+}
